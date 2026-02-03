@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Will You Be My Valentine?</title>
+<style>
+body {
+text-align: center;
+font-family: Arial, sans-serif;
+background: #ffe6e6;
+padding-top: 50px;
+}
+#question {
+font-size: 2rem;
+margin-bottom: 20px;
+}
+button {
+font-size: 1.5rem;
+padding: 15px 30px;
+margin: 10px;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+transition: all 0.2s ease;
+}
+#yesBtn { background: #ff8da1; color: white; }
+#noBtn { background: #ddd; color: #333; }
+#mainGif {
+width: 300px;
+height: auto;
+margin-top: 30px;
+}
+</style>
+</head>
+<body>
+
+<div id="question">Will you be my Valentine?</div>
+
+<button id="yesBtn">Yes 💖</button>
+<button id="noBtn">No 💔</button>
+
+<img id="mainGif" src="https://media.giphy.com/media/3o7aD6Yp6I0sKXE8io/giphy.gif" alt="Valentine GIF">
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const gif = document.getElementById("mainGif");
+
+// tracks how many times "No" is pressed
+let noCount = 0;
+
+// when user says No:
+noBtn.addEventListener("click", () => {
+noCount++;
+// shrink the No button
+noBtn.style.transform = `scale(${Math.max(0.6, 1 - noCount * 0.15)})`;
+
+// change GIF to sad/pleading
+gif.src = "https://media.giphy.com/media/ER8W6mT4k0eyO/giphy.gif";
+
+// optionally shake the button
+noBtn.style.animation = "shake 0.3s ease";
+setTimeout(() => noBtn.style.animation = "", 300);
+});
+
+// when user says Yes:
+yesBtn.addEventListener("click", () => {
+// grow Yes button
+yesBtn.style.transform = "scale(1.3)";
+// show happy GIF
+gif.src = "https://media.giphy.com/media/5GoVLqeAOo6PK/giphy.gif";
+// disable buttons so they can't be clicked again
+yesBtn.disabled = true;
+noBtn.disabled = true;
+});
+
+/* simple shake effect */
+const style = document.createElement("style");
+style.innerHTML = `
+@keyframes shake {
+0% { transform: translateX(0px); }
+25% { transform: translateX(-5px); }
+50% { transform: translateX(5px); }
+75% { transform: translateX(-5px); }
+100% { transform: translateX(0px); }
+}`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
